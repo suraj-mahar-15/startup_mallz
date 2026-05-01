@@ -1,0 +1,82 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <div class="container product-detail-page">
+    <a href="/" class="back-link">← Back to Products</a>
+
+    <div class="product-detail">
+      <div class="product-detail-image-wrap">
+        <img
+          src="<%= product.image %>"
+          alt="<%= product.name %>"
+          class="product-detail-image"
+          onerror="this.src='/images/placeholder.svg'"
+        />
+        <% if (product.featured) { %>
+          <span class="badge-featured large">⭐ Featured</span>
+        <% } %>
+      </div>
+
+      <div class="product-detail-info">
+        <span class="card-category"><%= product.category %></span>
+        <h1 class="product-detail-title"><%= product.name %></h1>
+        <p class="product-detail-startup">
+          A product by <strong><%= product.startupName %></strong>
+        </p>
+
+        <div class="product-detail-price"><%= product.price %></div>
+
+        <div class="product-detail-desc">
+          <p><%= product.description %></p>
+        </div>
+
+        <div class="product-detail-actions">
+          <a
+            href="<%= product.buyLink %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-large"
+          >
+            🛒 Buy Now — Visit Store
+          </a>
+          <p class="affiliate-note">You'll be redirected to the seller's website.</p>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">Listed on</span>
+            <span class="meta-value"><%= new Date(product.createdAt).toLocaleDateString('en-IN', { year:'numeric', month:'long', day:'numeric' }) %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related products -->
+    <% if (related.length > 0) { %>
+    <section class="related-section">
+      <h2 class="section-title">More in <em><%= product.category %></em></h2>
+      <div class="products-grid products-grid--small">
+        <% related.forEach(p => { %>
+        <div class="product-card">
+          <a href="/product/<%= p._id %>" class="card-image-wrap">
+            <img src="<%= p.image %>" alt="<%= p.name %>" class="card-image" loading="lazy" onerror="this.src='/images/placeholder.svg'" />
+          </a>
+          <div class="card-body">
+            <span class="card-category"><%= p.category %></span>
+            <h3 class="card-title"><a href="/product/<%= p._id %>"><%= p.name %></a></h3>
+            <p class="card-startup">by <strong><%= p.startupName %></strong></p>
+            <div class="card-footer">
+              <span class="card-price"><%= p.price %></span>
+              <a href="<%= p.buyLink %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buy →</a>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

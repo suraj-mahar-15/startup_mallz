@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">🛍</span>
+      <span class="logo-text">Startup<strong>Mallz</strong></span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Products</a>
+      <% if (isAdmin) { %>
+        <a href="/admin/dashboard" class="nav-link admin-link">Dashboard</a>
+        <a href="/admin/logout" class="nav-link logout-link">Logout</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,111 @@
+<%- include('../partials/head') %>
+
+<main class="admin-page">
+  <nav class="admin-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🛍</span>
+        <span class="logo-text">Startup<strong>Mallz</strong> <span class="admin-badge">Admin</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/admin/add-product" class="btn btn-primary btn-sm">+ Add Product</a>
+        <a href="/admin/logout" class="nav-link logout-link">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>Dashboard</h1>
+      <p>Manage your product listings</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number"><%= total %></div>
+        <div class="stat-label">Total Products</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number"><%= featured %></div>
+        <div class="stat-label">Featured</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number"><%= total - featured %></div>
+        <div class="stat-label">Standard</div>
+      </div>
+    </div>
+
+    <!-- Actions bar -->
+    <div class="table-toolbar">
+      <h2 class="table-title">All Products (<%= total %>)</h2>
+      <a href="/admin/add-product" class="btn btn-primary">+ Add New Product</a>
+    </div>
+
+    <% if (products.length === 0) { %>
+      <div class="empty-state admin-empty">
+        <div class="empty-icon">📦</div>
+        <h3>No products yet</h3>
+        <p>Get started by adding your first product.</p>
+        <a href="/admin/add-product" class="btn btn-primary">Add First Product</a>
+      </div>
+    <% } else { %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Startup</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(product => { %>
+          <tr>
+            <td>
+              <img src="<%= product.image %>" alt="<%= product.name %>" class="table-thumb" onerror="this.src='/images/placeholder.svg'" />
+            </td>
+            <td>
+              <div class="table-product-name"><%= product.name %></div>
+              <div class="table-product-desc"><%= product.shortDescription.substring(0, 60) %>...</div>
+            </td>
+            <td><%= product.startupName %></td>
+            <td><span class="pill pill-sm"><%= product.category %></span></td>
+            <td><strong><%= product.price %></strong></td>
+            <td>
+              <% if (product.featured) { %>
+                <span class="badge-yes">⭐ Yes</span>
+              <% } else { %>
+                <span class="badge-no">No</span>
+              <% } %>
+            </td>
+            <td>
+              <div class="table-actions">
+                <a href="/product/<%= product._id %>" target="_blank" class="btn-icon" title="View">👁</a>
+                <a href="/admin/edit/<%= product._id %>" class="btn-icon edit" title="Edit">✏️</a>
+                <a
+                  href="/admin/delete/<%= product._id %>"
+                  class="btn-icon delete"
+                  title="Delete"
+                  onclick="return confirm('Delete \'<%= product.name %>\'? This cannot be undone.')"
+                >🗑</a>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</main>
+
+<footer class="admin-footer">
+  © <%= new Date().getFullYear() %> Startup Mallz Admin Panel
+</footer>
+</body>
+</html>

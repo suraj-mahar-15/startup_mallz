@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <div class="container error-page">
+    <div class="error-inner">
+      <div class="error-code">404</div>
+      <h1><%= message || 'Something went wrong' %></h1>
+      <a href="/" class="btn btn-primary">← Go Home</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,99 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🚀 Startup Marketplace</div>
+      <h1 class="hero-title">Discover Products<br><em>Built by Startups</em></h1>
+      <p class="hero-sub">Curated tools, apps, and products from the most innovative startups. Click once. Buy direct.</p>
+      <form class="search-form" action="/" method="GET">
+        <% if (selectedCategory !== 'all') { %>
+          <input type="hidden" name="category" value="<%= selectedCategory %>" />
+        <% } %>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            name="search"
+            placeholder="Search products, startups..."
+            value="<%= search %>"
+            class="search-input"
+          />
+          <button type="submit" class="search-btn">Search</button>
+        </div>
+      </form>
+    </div>
+    <div class="hero-decoration">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <% if (categories.length > 0) { %>
+  <section class="categories-section">
+    <div class="container">
+      <div class="category-pills">
+        <a href="/?search=<%= search %>" class="pill <%= selectedCategory === 'all' ? 'active' : '' %>">All</a>
+        <% categories.forEach(cat => { %>
+          <a href="/?category=<%= encodeURIComponent(cat) %>&search=<%= search %>" class="pill <%= selectedCategory === cat ? 'active' : '' %>"><%= cat %></a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- Products -->
+  <section class="products-section">
+    <div class="container">
+      <% if (search || selectedCategory !== 'all') { %>
+        <div class="results-info">
+          <% if (products.length > 0) { %>
+            <span><strong><%= products.length %></strong> product<%= products.length !== 1 ? 's' : '' %> found</span>
+          <% } else { %>
+            <span>No products found. <a href="/">Clear filters</a></span>
+          <% } %>
+        </div>
+      <% } %>
+
+      <% if (products.length === 0 && !search && selectedCategory === 'all') { %>
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <h2>No products yet</h2>
+          <p>The admin hasn't added any products yet. Check back soon!</p>
+        </div>
+      <% } else { %>
+        <div class="products-grid">
+          <% products.forEach(product => { %>
+          <div class="product-card">
+            <a href="/product/<%= product._id %>" class="card-image-wrap">
+              <img src="<%= product.image %>" alt="<%= product.name %>" class="card-image" loading="lazy" onerror="this.src='/images/placeholder.svg'" />
+              <% if (product.featured) { %>
+                <span class="badge-featured">⭐ Featured</span>
+              <% } %>
+            </a>
+            <div class="card-body">
+              <span class="card-category"><%= product.category %></span>
+              <h3 class="card-title">
+                <a href="/product/<%= product._id %>"><%= product.name %></a>
+              </h3>
+              <p class="card-startup">by <strong><%= product.startupName %></strong></p>
+              <p class="card-desc"><%= product.shortDescription %></p>
+              <div class="card-footer">
+                <span class="card-price"><%= product.price %></span>
+                <a href="<%= product.buyLink %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Buy Now →
+                </a>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
